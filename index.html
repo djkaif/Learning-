@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="DJ Kaif's Free Fire gaming journey">
+<title>DJ Kaif Free Fire Journey</title>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom, #e0f7fa, #ffffff);
+    color: #333;
+}
+
+/* Title bar above banner */
+.title-bar {
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 2em;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+}
+
+/* Hero Banner */
+.hero {
+    background-image: url('banner.png');
+    background-size: cover;
+    background-position: center;
+    height: 300px;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+section {
+    background-color: #fff;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+section:hover {
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    transform: translateY(-2px);
+}
+
+h2 {
+    color: #34495e;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+p {
+    line-height: 1.6;
+    color: #555;
+}
+
+.year-card {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.year-card img {
+    width: 50px;
+    height: 50px;
+    margin-right: 15px;
+    transition: transform 0.3s;
+}
+.year-card img:hover {
+    transform: scale(1.2);
+}
+
+.year-card div {
+    display: flex;
+    flex-direction: column;
+}
+
+#levelChart {
+    max-width: 100%;
+    margin: 25px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+    color: #777;
+}
+</style>
+</head>
+<body>
+
+<div class="title-bar">DJ Kaif Free Fire Journey</div>
+<div class="hero"></div>
+
+<div class="container">
+
+<section>
+    <h2>Interactive Level Chart</h2>
+    <canvas id="levelChart"></canvas>
+</section>
+
+<section>
+    <h2>Year-by-Year Journey</h2>
+
+    <div class="year-card">
+        <img src="noob.png" alt="Rank 2019" style="opacity:1">
+        <div><strong>2019:</strong> Just started my first online multiplayer battle royale game.</div>
+    </div>
+
+    <div class="year-card">
+        <img src="platinum_bg.png" alt="Platinum Rank">
+        <div><strong>2020:</strong> Playing with friends and having fun.
+        Level: 30
+        Highest Rank: Platinum.</div>
+    </div>
+
+    <div class="year-card">
+        <img src="diamond_bg.png" alt="Diamond Rank">
+        <div><strong>2021:</strong> COVID peak time, best performance.
+          Level: 49 
+          Rank: Diamond 4</div>
+    </div>
+
+    <div class="year-card">
+        <img src="noob.png" alt="No play" style="opacity:1">
+        <div><strong>2022:</strong> 😴 Didn’t play due to phone lag.</div>
+    </div>
+
+    <div class="year-card">
+        <img src="noob.png" alt="No play" style="opacity:1">
+        <div><strong>2023:</strong> 😴 Still inactive.</div>
+    </div>
+
+    <div class="year-card">
+        <img src="master.png" alt="Master Rank">
+        <div><strong>2024:</strong> Got a new phone, started playing again. Level: 58. Rank: Master.</div>
+    </div>
+
+    <div class="year-card">
+        <img src="elite_master.png" alt="Elite Master Rank">
+        <div><strong>2025:</strong> New lag-free phone from July 14. Level: 62. Rank: Elite Master.</div>
+    </div>
+
+</section>
+
+</div>
+
+<footer>&copy; 2025 DJ Kaif. All rights reserved.</footer>
+
+<script>
+const ctx = document.getElementById('levelChart').getContext('2d');
+
+// Preload rank icons
+const rankIcons = [
+    new Image(), new Image(), new Image(),
+    new Image(), new Image(), new Image(), new Image()
+];
+rankIcons[0].src = 'noob.png';    
+rankIcons[1].src = 'platinum_bg.png';    
+rankIcons[2].src = 'diamond_bg.png';     
+rankIcons[3].src = 'noob.png';     
+rankIcons[4].src = 'noob.png';     
+rankIcons[5].src = 'master.png';      
+rankIcons[6].src = 'elite_master.png';
+
+const data = {
+    labels: ['2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+    datasets: [{
+        label: 'Level',
+        data: [0, 30, 49, 0, 0, 58, 62],
+        fill: true,
+        backgroundColor: 'rgba(52, 152, 219, 0.2)',
+        borderColor: '#3498db',
+        borderWidth: 3,
+        tension: 0.4,
+        pointRadius: 8,
+        pointBackgroundColor: ['gray','#3498db','#9b59b6','gray','gray','#f1c40f','#e74c3c'],
+        pointStyle: ['circle','circle','circle','circle','circle','circle','circle']
+    }]
+};
+
+const config = {
+    type: 'line',
+    data: data,
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        const yearIndex = context.dataIndex;
+                        const yearNotes = ["Just started 😎","Platinum 🏆","Diamond 4 💎","Didn’t play 😴","Didn’t play 😴","Master 🏅","Elite Master 🌟"];
+                        return yearNotes[yearIndex] + " | Level: " + context.parsed.y;
+                    }
+                }
+            }
+        },
+        scales: {
+            y: { beginAtZero: true, max: 70 }
+        },
+        animation: { duration: 1500 }
+    },
+    plugins: [{
+        id: 'rankIconPlugin',
+        afterDraw(chart) {
+            const {ctx, scales: {x, y}} = chart;
+            chart.data.datasets[0].data.forEach((value, index) => {
+                const xPos = x.getPixelForValue(index);
+                const yPos = y.getPixelForValue(value);
+                const img = rankIcons[index];
+                ctx.drawImage(img, xPos - 15, yPos - 50, 30, 30);
+            });
+        }
+    }]
+};
+
+const levelChart = new Chart(ctx, config);
+</script>
+
+</body>
+</html>
